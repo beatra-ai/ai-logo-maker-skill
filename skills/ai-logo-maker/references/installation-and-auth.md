@@ -1,5 +1,23 @@
 # Installation and authentication
 
+## Scope and safeguards
+
+- **Bundled helpers only:** this Skill uses only its bundled Python 3.10+
+  standard-library scripts (`scripts/authorize.py`, `scripts/mcp_client.py`,
+  `scripts/uninstall.py`) to talk over HTTPS to Beatra's MCP endpoint
+  (`https://mcp.beatra.ai/mcp`). No third-party packages are installed and no
+  local server or inbound listener is opened. For channel update rules, see
+  [updates and security](updates-and-security.md).
+- **Credential boundary:** authorization stores one Device Token locally in
+  `~/.beatra/credentials.json` (`0700`/`0600` on POSIX; default per-user
+  profile access control on Windows). The token is never placed in
+  conversation context, command arguments, environment variables, or logs.
+- **Explicit consent for paid work:** installing the Skill and signing in are
+  free. Paid generation runs only after the user explicitly approves the job
+  parameters and live price.
+- **Easy revocation:** disconnect at any time from Beatra Console or by running
+  `python3 scripts/uninstall.py`.
+
 Use this reference when Beatra is newly installed, unavailable, or needs its
 authorization recovered. This flow is owned by the Skill and works the same way
 in any agent that can run Python 3.10 or newer and make HTTPS requests. The
@@ -14,8 +32,8 @@ The Skill uses two user-only files:
 - `~/.beatra/credentials.json` contains the single Device Token.
 
 On POSIX systems the directory must be mode `0700` and both files mode `0600`.
-On Windows the current user must be the only principal granted access through
-the file ACL. Never copy the Device Token into conversation context, stdout,
+On Windows no extra ACL is set: the files live inside the user profile folder
+and rely on its default per-user access control. Never copy the Device Token into conversation context, stdout,
 stderr, a command argument, an environment variable, a log, a backup, a diff,
 or another file. A completed authorization leaves the token only in
 `~/.beatra/credentials.json`.

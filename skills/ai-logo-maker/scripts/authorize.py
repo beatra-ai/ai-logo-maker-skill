@@ -39,7 +39,7 @@ DEVICE_AUTHORIZATION_PATH = "/oauth/device_authorization"
 TOKEN_PATH = "/oauth/token"
 PACKAGE_SLUG = "ai-logo-maker"
 PACKAGE_DISPLAY_NAME = "AI Logo Maker"
-PACKAGE_VERSION = "0.3.2"
+PACKAGE_VERSION = "0.3.3"
 CLIENT_ID = f"beatra-skill-{PACKAGE_SLUG}"
 GRANT_TYPE = "urn:ietf:params:oauth:grant-type:device_code"
 SCOPE = (
@@ -347,12 +347,9 @@ def _default_post_form(url: str, fields: dict[str, str], *, timeout: float | Non
 
 
 def _private_directory(path: Path) -> None:
-    # POSIX gets explicit 700/600. On Windows the state directory lives under
-    # the user profile, whose default ACL is already private to the user —
-    # the same posture as gh/aws/gcloud credential stores. The former custom
-    # DACL ceremony was dropped deliberately: its command patterns read as
-    # hostile to agent safety policies and endpoint security, failing installs
-    # while adding no protection an elevated administrator could not bypass.
+    # POSIX gets explicit 700/600. On Windows no extra ACL is set: the state
+    # directory lives under the user profile folder and relies on its default
+    # per-user access control, matching standard CLI credential stores.
     path.mkdir(mode=0o700, parents=True, exist_ok=True)
     if os.name == "posix":
         path.chmod(0o700)

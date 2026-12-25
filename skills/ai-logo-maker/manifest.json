@@ -1,5 +1,5 @@
 {
-  "changelog": "Updated the Chinese name, description and keywords.",
+  "changelog": "Clarified setup and authentication guidance.",
   "display_name": "AI Logo Maker",
   "entry": "SKILL.md",
   "homepage": "https://beatra.ai/skills/ai-logo-maker",
@@ -77,5 +77,5 @@
   },
   "name": "ai-logo-maker",
   "schema_version": 1,
-  "version": "0.3.2"
+  "version": "0.3.3"
 }
